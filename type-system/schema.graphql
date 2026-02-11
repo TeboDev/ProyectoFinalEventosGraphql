@@ -1,0 +1,39 @@
+type Sala {
+  sal_id: ID!
+  sal_nombre: String
+  sal_descripcion: String
+  sal_estado: Boolean
+  eventos: [Evento]
+}
+
+type Evento {
+  eve_id: ID!
+  sal_id: Int
+  eve_nombre: String
+  eve_costo: Float
+  participantes: [Participante]
+}
+
+type Participante {
+  par_id: ID!
+  par_nombre: String
+  par_cedula: String
+  par_correo: String
+  eventos: [Evento]
+}
+
+type Query {
+  salas: [Sala]
+  sala(id: ID!): Sala
+  eventos: [Evento]
+  evento(id: ID!): Evento
+  participantes: [Participante]
+  participante(id: ID!): Participante
+}
+
+type Mutation {
+  createSala(sal_nombre: String!, sal_descripcion: String, sal_estado: Boolean): Sala
+  createEvento(sal_id: Int!, eve_nombre: String!, eve_costo: Float!): Evento
+  createParticipante(par_nombre: String!, par_cedula: String!, par_correo: String!): Participante
+  addParticipanteToEvento(eve_id: Int!, par_id: Int!, evepar_cantidad: Int!): Boolean
+}

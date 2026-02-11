@@ -1,0 +1,17 @@
+{
+  "name": "ProyectoFinalEventos",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "private": true,
+  "dependencies": {
+    "apollo-server": "^3.13.0",
+    "graphql": "^16.12.0",
+    "pg-hstore": "^2.3.4",
+    "pg-promise": "^12.6.0",
+    "sequelize": "^6.37.7"
+  }
+}
